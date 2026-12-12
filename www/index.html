@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c2d12">
+<title>jyotishar — Panchanga</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 1rem; line-height: 1.45; }
+  h1 { font-size: 1.35rem; margin: 0.2rem 0 0.8rem; }
+  #pp-app .pp-controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-bottom: 0.9rem; }
+  #pp-app input, #pp-app select { font-size: 1rem; padding: 0.35rem 0.45rem; max-width: 100%; }
+  #pp-app button { font-size: 1rem; padding: 0.45rem 0.8rem; border-radius: 0.5rem; border: 1px solid #888; background: transparent; }
+  #pp-app button:disabled { opacity: 0.45; }
+  #pp-app table { border-collapse: collapse; font-size: 0.88rem; }
+  #pp-app th, #pp-app td { border: 1px solid #8886; padding: 0.3rem 0.45rem; text-align: left; white-space: nowrap; }
+  #pp-app th { position: sticky; top: 0; background: Canvas; }
+  #pp-out { overflow-x: auto; }
+  footer { margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.85; }
+</style>
+</head>
+<body>
+<h1>🪔 jyotishar Panchanga</h1>
+<div id="pp-app">
+  <noscript><p>This app needs JavaScript (the calendar is computed on-device).</p></noscript>
+</div>
+<footer>
+  Pure-JavaScript ephemeris (~1–2 arcmin for the Moon). For research-grade
+  DE441 calendars see <a href="https://jyotisham.github.io/jyotishar/">jyotisham.github.io/jyotishar</a>.
+</footer>
+<script src="js/panchanga.js"></script>
+<script src="js/panchanga-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "jyotishar-app",
+  "version": "0.1.0",
+  "description": "jyotishar panchanga mobile app (Capacitor + pure-JS engine): panchanga from phone GPS or saved locations, ICS export",
+  "private": true,
+  "scripts": {
+    "sync": "cap sync android",
+    "build:debug": "cap sync android && cd android && ./gradlew assembleDebug",
+    "build:release": "cap sync android && cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/geolocation": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "typescript": "^7.0.2"
+  }
+}

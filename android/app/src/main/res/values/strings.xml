@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">jyotishar Panchanga</string>
+    <string name="title_activity_main">jyotishar Panchanga</string>
+    <string name="package_name">com.jyotisham.jyotishar</string>
+    <string name="custom_url_scheme">com.jyotisham.jyotishar</string>
+</resources>

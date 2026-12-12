@@ -1,0 +1,62 @@
+name: Build Android AAB
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      # Optional release signing: set these repo secrets to sign with
+      # the upload key (see README "Google Play release"):
+      #   JYOTISHAR_KEYSTORE_B64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+      - name: Configure release signing (if secrets present)
+        env:
+          JYOTISHAR_KEYSTORE_B64: ${{ secrets.JYOTISHAR_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        if: env.JYOTISHAR_KEYSTORE_B64 != ''
+        run: |
+          echo "$JYOTISHAR_KEYSTORE_B64" | base64 -d > jyotishar-upload.jks
+          cat > keystore.properties <<EOF
+          storeFile=../../jyotishar-upload.jks
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+
+      - name: Sync Capacitor and build signed/unsigned release AAB
+        run: |
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease --console=plain
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: jyotishar-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
